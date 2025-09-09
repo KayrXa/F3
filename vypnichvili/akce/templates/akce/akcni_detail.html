@@ -1,0 +1,40 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+{% include 'akce/navbar.html' %}
+{% if session.get('user_id') %}
+<form method="post" action="/akce/{{ akce.id }}/prihlasit">
+    <button type="submit">Přihlásit se na akci</button>
+</form>
+{% else %}
+<p><a href="/login">Přihlaste se</a> pro registraci na akci.</p>
+{% endif %}
+
+{% if upozorneni %}
+<div class="alert">
+  ⚠️ Zbývá už jen {{ zbyva }} míst a kapacita je méně než 50 %!
+</div>
+{% endif %}
+
+<h1>{{ akce.nazev }}</h1>
+<p>{{ akce.popis }}</p>
+<p>Datum a čas: {{ akce.datum_cas }}</p>
+<p>Počet přihlášených: {{ akce.pocet_prihlasenych }}</p>
+<p>Kapacita akce: {{ akce.kapacita }}</p>
+<p>Cena: {{ akce.cena }}</p>
+{% if akce.foto_url %}
+    <p><a href="{{ akce.foto_url }}" target="_blank">Odkaz na fotky z akce</a></p>
+{% endif %}
+<h2>Galerie fotek z akce</h2>
+{% if fotky %}
+    <div style="display: flex; flex-wrap: wrap;">
+    {% for foto in fotky %}
+        <div style="margin: 10px;">
+            <img src="{{ foto.url }}" alt="Foto" style="max-width: 200px; max-height: 200px;">
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>Žádné fotky zatím nejsou k dispozici.</p>
+{% endif %}
+<p><a href="/admin">← Zpět do admin panelu</a></p>

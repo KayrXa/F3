@@ -1,0 +1,12 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<h1>Profil uživatele: {{ user.email }}</h1>
+<h2>Moje akce</h2>
+<ul>
+  {% for a in akce %}
+  <li>{{ a.nazev }} – {{ a.datum }}</li>
+  {% endfor %}
+</ul>
+<p><a href="/logout">Odhlásit se</a></p>
+<p><a href="/">Zpět na domovskou stránku</a></p

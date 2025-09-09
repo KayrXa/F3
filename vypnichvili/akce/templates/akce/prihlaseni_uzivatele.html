@@ -1,0 +1,35 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Přihlášení na akci</title>
+</head>
+<body>
+    <h1>Přihlášení na akci: {{ akce.nazev }}</h1>
+    <p><strong>Datum:</strong> {{ akce.datum }} | <strong>Cena:</strong> {{ akce.cena }}</p>
+    <hr>
+    {% if uzivatele %}
+        <ul>
+        {% for u in uzivatele %}
+            <li>{{ u.email }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Na tuto akci zatím nikdo není přihlášen.</p>
+    {% endif %}
+    <p><a href="/admin">← Zpět do admin panelu</a></p>
+    <form method="POST" action="{% url 'akce_detail' akce.id %}/prihlasit">
+        {% csrf_token %}
+        <input type="submit" value="Přihlásit se">
+    </form>
+    {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'akce_detail' akce.id %}/odhlasit">
+            {% csrf_token %}
+            <input type="submit" value="Odhlásit se">
+        </form>
+        {% endif %}
+        <p><a href="/logout">Odhlásit se</a></p>
+</body>
+</html>

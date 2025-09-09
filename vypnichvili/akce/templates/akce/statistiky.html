@@ -1,0 +1,28 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Statistiky akcí</title>
+</head>
+<body>
+    <h1>Statistiky zaplněnosti akcí</h1>
+    <table border="1">
+        <tr>
+            <th>Typ akce</th>
+            <th>Název</th>
+            <th>Datum</th>
+            <th>Počet přihlášených</th>
+        </tr>
+        {% for s in statistiky %}
+        <tr>
+            <td>{{ s.typ }}</td>
+            <td>{{ s.nazev }}</td>
+            <td>{{ s.datum }}</td>
+            <td>{{ s.pocet }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

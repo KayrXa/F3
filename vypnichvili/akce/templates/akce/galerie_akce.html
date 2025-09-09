@@ -1,0 +1,42 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+
+{% include 'akce/navbar.html' %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+<div class="swiper">
+  <div class="swiper-wrapper">
+    {% for f in fotky %}
+    <div class="swiper-slide">
+      <img src="{{ f.url }}" alt="Fotka z akce" />
+    </div>
+    {% endfor %}
+  </div>
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+
+<h1>Galerie: {{ akce.nazev }}</h1>
+{% for f in fotky %}
+  <div>
+    <img src="{{ f.url }}" width="300">
+  </div>
+{% endfor %}
+{% if session.get('is_admin') %}
+  <p><a href="{% url 'akce_detail' akce.id %}/pridat-fotku">➕ Přidat fotku</a></p>
+{% endif %}
+<p><a href="/admin">← Zpět do admin panelu</a></p>
+
+<script>
+  const swiper = new Swiper('.swiper', {
+    loop: true,
+    pagination: { el: '.swiper-pagination' },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    }
+  });
+</script>

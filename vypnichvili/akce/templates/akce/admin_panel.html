@@ -1,0 +1,31 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin panel</title>
+</head>
+<body>
+    {% include 'akce/navbar.html' %}
+    <h1>Správa akcí</h1>
+    <a href="/nova-akce">➕ Přidat novou akci</a>
+    <hr>
+    {% for a in akce %}
+        <div>
+            <h3>{{ a.nazev }}</h3>
+            <p>{{ a.popis }}</p>
+            <p><strong>Datum:</strong> {{ a.datum }} | <strong>Cena:</strong> {{ a.cena }}</p>
+            <a href="/akce/{{ a.id }}">🔍 Detail</a>
+            <a href="/akce/{{ a.id }}/prihlaseni">👥 Přihlášení uživatelé</a>
+            <a href="/akce/{{ a.id }}/edit">��️ Upravit</a>
+            <a href="/akce/{{ a.id }}/smazat">🗑️ Smazat</a>
+            <!-- Můžeš přidat odkazy na úpravu/smazání -->
+        </div>
+        <hr>
+    {% endfor %}
+    <p><a href="/admin/export-akce">📤 Exportovat akce do CSV</a></p>
+    <p><a href="/admin/export-uzivatele">📤 Exportovat uživatele do CSV</a></p>
+    <!-- Můžeš přidat odkazy na export -->
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smazat akci</title>
+</head>
+<body>
+    <h1>Opravdu chcete smazat akci: {{ akce.nazev }}?</h1>
+    <p><strong>Datum:</strong> {{ akce.datum }} | <strong>Cena:</strong> {{ akce.cena }}</p>
+    <form method="post">
+        <button type="submit">🗑️ Smazat akci</button>
+        <a href="/admin">Zrušit</a>
+    </form>
+</body>
+</html>

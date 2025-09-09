@@ -1,0 +1,13 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+{% include 'akce/navbar.html' %}
+<h1>Galerie</h1>
+{% for a in akce %}
+  <div>
+    <h3>{{ a.nazev }}</h3>
+    <a href="{{ a.foto_url }}" target="_blank">
+      <img src="{{ a.foto_url }}" width="300">
+    </a>
+  </div>
+{% endfor %}

@@ -1,0 +1,46 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>Vítejte na VypniChvíli</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+</head>
+{% include 'akce/navbar.html' %}
+<body class="home">
+    <div class="welcome">
+        <h1>Vítejte na VypniChvíli!</h1>
+        <p>Projekt vznikl z potřeby propojit rodiče a děti skrze společné zážitky. Nabízíme akce, výlety a inspiraci pro chvíle, kdy chcete být spolu.</p>
+        <p>Prohlédněte si nadcházející akce, přihlaste se, nebo se zapojte jako organizátor.</p>
+    </div>
+    
+    <div class="swiper">
+    <div class="swiper-wrapper">
+        {% for f in fotky %}
+        <div class="swiper-slide">
+        <img src="{{ f.url }}" alt="Fotka z akce" />
+        </div>
+        {% endfor %}
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+    </div>
+</body>
+
+<script>
+  const swiper = new Swiper('.swiper', {
+    loop: true,
+    pagination: { el: '.swiper-pagination' },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    }
+  });
+</script>
+
+</html>

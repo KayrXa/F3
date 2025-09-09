@@ -1,0 +1,31 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Přidat novou akci</title>
+</head>
+<body>
+    <h1>Nová akce</h1>
+    <form method="post">
+        <label>Název:</label><br>
+        <input type="text" name="nazev"><br><br>
+
+        <label>Popis:</label><br>
+        <textarea name="popis"></textarea><br><br>
+
+        <label>Datum:</label><br>
+        <input type="date" name="datum"><br><br>
+
+        <label>Cena:</label><br>
+        <input type="text" name="cena"><br><br>
+
+        <label>Odkaz na fotky (Google Photos):</label><br>
+        <input type="url" name="foto_url"><br><br>
+
+        <button type="submit">Přidat akci</button>
+    </form>
+</body>
+</html>

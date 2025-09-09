@@ -1,0 +1,15 @@
+# Ignoruj databázi a inicializační skript
+database.db
+init_db.py
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtuální prostředí
+venv/
+.env
+
+# IDE soubory
+.vscode/
+.idea/

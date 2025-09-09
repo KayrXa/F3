@@ -1,0 +1,11 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<h1>Přidat fotku k akci #{{ akce_id }}</h1>
+<form method="post">
+  <label>URL fotky (např. z Google Photos):</label><br>
+  <input type="url" name="url" required><br><br>
+  <button type="submit">💾 Uložit</button>
+</form>
+<p><a href="{% url 'akce_detail' akce.id %}">← Zpět na galerii akce</a></p>
+<p><a href="/admin">← Zpět do admin panelu</a></p>

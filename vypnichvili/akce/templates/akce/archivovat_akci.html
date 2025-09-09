@@ -1,0 +1,18 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Archivace akce</title>
+</head>
+<body>
+    {% include 'akce/navbar.html' %}
+    <h1>Archivovat akci: {{ akce.nazev }}</h1>
+    <p>Po archivaci bude akce označena jako uplynulá. Fotky lze stále přidávat.</p>
+    <form method="post">
+        <button type="submit">📦 Archivovat</button>
+        <a href="/admin">Zrušit</a>
+    </form>
+</body>
+</html>

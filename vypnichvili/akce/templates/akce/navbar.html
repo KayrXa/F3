@@ -1,0 +1,18 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'akce/style.css' %}">
+
+<nav class="navbar">
+    <a href="/">🏠 Domů</a>
+    <a href="/akce">📅 Akce</a>
+    <a href="/galerie">🖼️ Galerie</a>
+    {% if session.get('user_id') %}
+        <a href="/moje-akce">👤 Moje akce</a>
+        {% if session.get('is_admin') %}
+            <a href="/admin">🛠️ Admin</a>
+        {% endif %}
+        <a href="/logout">🚪 Odhlásit se</a>
+    {% else %}
+        <a href="/login">🔐 Přihlásit se</a>
+        <a href="/register">📝 Registrovat</a>
+    {% endif %}
+</nav>

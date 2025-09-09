@@ -1,0 +1,580 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fdfdfd;
+    color: #333;
+}
+
+.home {
+    background-image: url('/static/background.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 60px;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.navbar {
+    background-color: #ffcc00;
+    padding: 10px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+}
+
+.navbar a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+.welcome {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+}
+.welcome h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+.welcome p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+.footer {
+    background-color: #ffcc00;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    text-align: center;
+    font-size: 0.9em;
+    gap: 10px;
+}
+.footer a {
+    color: #333;
+    text-decoration: none;
+}
+.footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+    }
+   .navbar a {
+        font-size: 1.2em;
+    }
+    .welcome {
+        padding: 20px;
+    }
+    .welcome h1 {
+        font-size: 2em;
+    }
+    .welcome p {
+        font-size: 1em;
+    }
+    .home {
+        padding: 40px 20px;
+    }
+    .footer {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .footer a {
+        font-size: 0.9em;
+    }
+}
+/* Stylování pro formuláře */
+form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: auto;
+}
+form h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+form input[type="text"],
+form input[type="email"],
+form input[type="password"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+form input[type="submit"] {
+    background-color: #ffcc00;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+form input[type="submit"]:hover {
+    background-color: #e6b800;
+}
+/* Stylování pro tlačítka */
+button {
+    background-color: #ffcc00;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+button:hover {
+    background-color: #e6b800;
+}
+
+/* Stylování pro obrázky */
+.image {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* Stylování pro tabulku */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+table th, td {
+    padding: 10px;
+    text-align: left;
+}
+table th {
+    background-color: #f2f2f2;
+}
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Stylování pro seznam */
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+/* Stylování pro odkaz */
+a {
+    color: #333;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #000;
+    text-decoration: underline;
+}
+/* Specifické styly pro různé stránky */
+/* Domovská stránka */
+.home {
+    background-image: url('/static/home_background.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.home h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+.home p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+/* Stránka s formulářem */
+.form-page {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.form-page h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.form-page form {
+    margin-bottom: 20px;
+}
+
+/* Stránka s tabulkou */
+.table-page {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.table-page table {
+    margin-bottom: 20px;
+}
+
+/* Stránka s seznamem */
+.list-page {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+}
+.list-page ul {
+    margin-bottom: 20px;
+}
+
+/* Stránka s odkazem */
+.link-page {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+}
+.link-page a {
+    font-size: 1.2em;
+}
+
+
+/* Stránka s obrázkem */
+.image-page {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+}
+.image-page img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+/* Stylování pro admin panel */
+.admin-panel {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.admin-panel h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.admin-panel table {
+    margin-bottom: 20px;
+}
+
+.admin-panel table th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+.admin-panel table th {
+    background-color: #f2f2f2;
+}
+.admin-panel table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Stylování pro notifikace */
+.notification {
+    background-color: #ffcc00;
+    color: #333;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.notification.success {
+    background-color: #4CAF50;
+}
+.notification.error {
+    background-color: #f44336;
+}
+
+/* Stylování pro modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    position: relative;
+    background-color: #fff;
+    margin: auto;
+    padding: 20px;
+    border-radius: 5px;
+    width: 80%;
+    max-width: 600px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+.close:hover {
+    color: #000;
+}
+
+.modal-content form {
+    margin-top: 20px;
+}
+/* Stylování pro galerii */
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Stylování pro lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+.lightbox img {
+    max-width: 90%;
+    max-height: 80%;
+    border: 5px solid white;
+    border-radius: 10px;
+}
+.lightbox:target {
+    display: flex;
+}
+/* Stylování pro formulář přidání fotky */
+
+.add-image-form {
+    margin-top: 20px;
+}
+
+.add-image-form input[type="file"] {
+    margin-bottom: 10px;
+}
+
+.add-image-form button {
+    margin-top: 20px;
+}
+/* Stylování pro detail akce */
+
+.event-detail {
+    margin-top: 20px;
+}
+
+.event-detail h3 {
+    margin-bottom: 10px;
+}
+
+.event-detail p {
+    margin-bottom: 20px;
+}
+.event-detail .gallery {
+    margin-top: 20px;
+}
+
+/* Stylování pro odkaz na přidání akce */
+
+.add-event-link {
+    margin-top: 20px;
+}
+
+/* Stylování pro odkaz na přidání fotky */
+.add-photo-link {
+    margin-top: 20px;
+}
+
+/* Stylování pro odkaz na detail akce */
+.event-link {
+    margin-top: 20px;
+}
+
+/* Stylování pro odkaz na editaci akce */
+.edit-event-link {
+    margin-top: 20px;
+}
+/* Stylování pro odkaz na smazání akce */
+.delete-event-link {
+    margin-top: 20px;
+}
+/* Stylování pro odkaz na přihlášené uživatele */
+.registered-users-link {
+    margin-top: 20px;
+}
+/* Stylování pro export odkazy */
+.export-link {
+    margin-top: 20px;
+}
+
+/* Stylování pro odkaz na import odkazy */
+.import-link {
+    margin-top: 20px;
+}
+/* Stylování pro formulář úpravy akce */
+.edit-event-form {
+    margin-top: 20px;
+}
+.edit-event-form input[type="text"],
+.edit-event-form textarea {
+    margin-bottom: 10px;
+}
+
+.edit-event-form button {
+    margin-top: 20px;
+}
+/* Stylování pro potvrzovací dialog */
+.confirmation-dialog {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: auto;
+    text-align: center;
+}
+
+.confirmation-dialog h2 {
+    margin-bottom: 20px;
+}
+.confirmation-dialog button {
+    margin: 10px;
+}
+/* Stylování pro seznam přihlášených uživatelů */
+.registered-users-list {
+    margin-top: 20px;
+}
+
+.registered-users-list ul {
+    list-style-type: none;
+    padding: 0;
+}
+.registered-users-list li {
+    margin-bottom: 10px;
+}
+/* Stylování pro export/import sekci */
+.export-import-section {
+    margin-top: 20px;
+    text-align: center;
+}
+.export-import-section a {
+    margin: 10px;
+    display: inline-block;
+}
+.export-import-section a:hover {
+    text-decoration: underline;
+}
+/* Stylování pro notifikace */
+
+.notification {
+    /* ... */
+}
+.notification.success {
+    /* ... */
+}
+
+.notification.error {
+    /* ... */
+}
+.notification.info {
+    background-color: #2196F3;
+    color: white;
+}
+.notification.warning {
+    background-color: #ff9800;
+    color: white;
+}
+/* Stylování pro formuláře */
+form {
+    /* ... */
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    /* ... */
+}
+
+button {
+    /* ... */
+}
+button:hover {
+    /* ... */
+}
+
+/* Stylování pro galerii */
